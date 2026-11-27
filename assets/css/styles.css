@@ -813,6 +813,785 @@ ul {
   margin-bottom: 42px;
 }
 
+.section-head--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* ==========================================================================
+   INTERACTIVE REALISTIC SHUTTER SIMULATOR (ANTES / DESPUÉS)
+   ========================================================================== */
+
+.section--simulator {
+  background-color: var(--bg-sand-deep);
+  border-top: 1px solid var(--border-warm);
+  border-bottom: 1px solid var(--border-warm);
+  padding: 56px 0 72px;
+}
+
+.sim-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .sim-showcase {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 40px;
+  }
+}
+
+.sim-controls-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-warm);
+}
+
+@media (min-width: 640px) {
+  .sim-controls-card {
+    padding: 28px;
+  }
+}
+
+.sim-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.sim-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: all 0.18s ease;
+}
+
+.sim-tab:hover {
+  background-color: #EFE7D8;
+}
+
+.sim-tab.is-active[data-state="broken"] {
+  background-color: var(--terracotta-soft);
+  border-color: var(--terracotta);
+  box-shadow: 0 4px 14px rgba(200, 90, 50, 0.15);
+}
+
+.sim-tab.is-active[data-state="repaired"] {
+  background-color: var(--pine-green-soft);
+  border-color: var(--pine-green);
+  box-shadow: 0 4px 14px rgba(30, 94, 58, 0.16);
+}
+
+.sim-tab__indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sim-tab__indicator--broken {
+  background-color: var(--terracotta);
+}
+
+.sim-tab__indicator--repaired {
+  background-color: var(--pine-green);
+}
+
+.sim-tab__content {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.sim-tab__content strong {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.sim-tab__content span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.sim-status-box {
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 18px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sim-status-box[data-mode="repaired"] {
+  background-color: #F2F8F4;
+  border-color: rgba(30, 94, 58, 0.3);
+}
+
+.sim-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.sim-status-box[data-mode="repaired"] .sim-status-badge {
+  background-color: var(--pine-green);
+}
+
+.sim-status-box__title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.sim-status-box__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.sim-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn--try-broken {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-warm);
+  padding: 11px 16px;
+  font-size: 0.88rem;
+  justify-content: center;
+}
+
+.btn--try-broken:hover {
+  border-color: var(--terracotta);
+}
+
+.btn--fix-now {
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  justify-content: center;
+  box-shadow: 0 6px 18px -4px rgba(200, 90, 50, 0.42);
+}
+
+.btn--fix-now:hover {
+  background-color: var(--terracotta-dark);
+}
+
+.sim-open-controls {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(30, 94, 58, 0.25);
+}
+
+.sim-status-box[data-mode="repaired"] .sim-open-controls {
+  display: block;
+}
+
+.sim-status-box[data-mode="repaired"] .sim-actions {
+  display: none;
+}
+
+.sim-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.sim-slider-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sim-slider-value {
+  font-weight: 700;
+  color: var(--pine-green);
+}
+
+.sim-slider {
+  width: 100%;
+  accent-color: var(--pine-green);
+  height: 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.sim-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sim-preset-btn {
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(30, 94, 58, 0.28);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sim-preset-btn:hover {
+  background-color: var(--pine-green);
+  color: #FFFFFF;
+}
+
+.sim-cta-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-warm);
+}
+
+.sim-cta-footer p {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ==========================================================================
+   REALISTIC WINDOW STAGE & DYNAMIC ROLLER SHUTTER
+   ========================================================================== */
+
+.sim-window-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.valencia-window {
+  width: 100%;
+  max-width: 540px;
+  background: linear-gradient(145deg, #EAE0D0 0%, #DFD3C0 100%);
+  border: 2px solid #C5B69F;
+  border-radius: 20px;
+  padding: 16px 56px 14px 18px;
+  position: relative;
+  box-shadow: 0 24px 48px -12px rgba(35, 31, 32, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .valencia-window {
+    padding: 14px 48px 12px 12px;
+  }
+}
+
+/* Top Cajón de Persiana */
+.window-cajon {
+  background: linear-gradient(180deg, #F7F2E9 0%, #E5DBC9 100%);
+  border: 1.5px solid #B7A78F;
+  border-radius: 10px 10px 4px 4px;
+  padding: 7px 12px;
+  margin-bottom: 6px;
+  box-shadow: 0 3px 6px rgba(35, 31, 32, 0.08);
+}
+
+.window-cajon__plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.window-cajon__screw {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #9C8D78;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.window-cajon__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--terracotta-dark);
+  text-transform: uppercase;
+}
+
+.valencia-window.is-repaired .window-cajon__title {
+  color: var(--pine-green);
+}
+
+/* Window Frame & Realistic Photo Outside */
+.window-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 6px solid #5A3E2B;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: #1A1817;
+}
+
+.window-outside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.window-outside__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.02);
+  transition: filter 0.6s ease, transform 0.8s ease;
+}
+
+.valencia-window.is-broken .window-outside__img {
+  filter: brightness(0.72) contrast(0.95);
+}
+
+.valencia-window.is-repaired .window-outside__img {
+  filter: brightness(1.04) saturate(1.06);
+}
+
+.window-sunlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 236, 179, 0.32), transparent 70%);
+  opacity: 0.15;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.valencia-window.is-repaired .window-sunlight {
+  opacity: 1;
+}
+
+/* Side Guides (Guías laterales) */
+.window-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(90deg, #D5CFC4, #F3EFEA, #BDB5A7);
+  z-index: 15;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.window-guide--left {
+  left: 0;
+}
+
+.window-guide--right {
+  right: 0;
+}
+
+/* Dynamic Roller Shutter Curtain (Paño de lamas realistas) */
+.shutter-curtain {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: var(--shutter-close, 78%);
+  z-index: 10;
+  transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top left;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* In Broken Mode: tilted / jammed in the right guide! */
+.valencia-window.is-broken .shutter-curtain {
+  transform: rotate(3.8deg) translateY(-4px);
+}
+
+/* Jammed Shake Animation when user tries to pull broken belt */
+@keyframes jammedShake {
+  0%, 100% { transform: rotate(3.8deg) translateY(-4px); }
+  20% { transform: rotate(5.2deg) translateY(3px); }
+  40% { transform: rotate(2.7deg) translateY(-6px); }
+  60% { transform: rotate(4.8deg) translateY(2px); }
+  80% { transform: rotate(3.2deg) translateY(-2px); }
+}
+
+.valencia-window.is-jam-shaking .shutter-curtain {
+  animation: jammedShake 0.48s ease-in-out;
+}
+
+.shutter-slats {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background-color: #1F1D1B;
+}
+
+.shutter-slat {
+  width: 100%;
+  min-height: 21px;
+  flex: 1 0 auto;
+  /* Realistic 3D curved aluminum thermal slat shading */
+  background: linear-gradient(
+    180deg,
+    #FDFBF7 0%,
+    #EAE3D5 26%,
+    #D6CCB8 68%,
+    #B5A892 92%,
+    #5A5247 100%
+  );
+  border-bottom: 1px solid #3E3830;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transition: transform 0.5s ease, margin 0.5s ease;
+}
+
+/* Ventilation holes along top crease of each slat */
+.slat-holes {
+  display: block;
+  width: 86%;
+  height: 3px;
+  margin-top: 1px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 245, 215, 0.85) 0px,
+    rgba(255, 245, 215, 0.85) 7px,
+    transparent 7px,
+    transparent 24px
+  );
+  opacity: 0.75;
+}
+
+/* Crooked / Dislocated slats when Broken */
+.valencia-window.is-broken .shutter-slat--crooked-1 {
+  transform: rotate(-3.2deg) translateX(6px);
+  margin-top: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.valencia-window.is-broken .shutter-slat--crooked-2 {
+  transform: rotate(2.6deg) translateX(-7px);
+  margin-bottom: 5px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.valencia-window.is-broken .shutter-slat--gap {
+  margin-top: 6px;
+}
+
+/* Terminal bottom bar with conical stoppers (Topes de persiana) */
+.shutter-slat--terminal {
+  min-height: 24px;
+  background: linear-gradient(180deg, #E5DDD0 0%, #BCAE99 100%);
+  border-bottom: 3px solid #4A433A;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.terminal-stopper {
+  width: 14px;
+  height: 16px;
+  background: linear-gradient(90deg, #FDFBF7, #C9BFA8);
+  border: 1px solid #6E6559;
+  border-radius: 3px 3px 6px 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Broken right stopper hanging loose */
+.valencia-window.is-broken .terminal-stopper--right {
+  transform: rotate(28deg) translateY(4px);
+  background: var(--terracotta);
+  border-color: #7C2D12;
+}
+
+/* Fault Callout Pins on Window */
+.fault-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.valencia-window.is-repaired .fault-callouts {
+  opacity: 0;
+}
+
+.fault-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(35, 31, 32, 0.9);
+  color: #FFFDF9;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--terracotta);
+  font-size: 0.73rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.fault-pin--top {
+  top: 16px;
+  right: 16px;
+}
+
+.fault-pin--mid {
+  top: 48%;
+  left: 16px;
+}
+
+.fault-pin__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+/* Repaired Success Overlay Badge */
+.repaired-callout {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  background-color: rgba(30, 94, 58, 0.92);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.valencia-window.is-repaired .repaired-callout {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.repaired-callout__icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--pine-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Interior Darkness Overlay proportional to shutter closing */
+.room-darkness {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(18, 15, 14, 0.48);
+  z-index: 5;
+  pointer-events: none;
+  opacity: var(--darkness-opacity, 0.55);
+  transition: opacity 0.5s ease;
+}
+
+/* Right Wall Belt Mechanism (Cinta y Recogedor) */
+.window-wall-strap {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  right: 10px;
+  width: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.strap-top-guide {
+  width: 16px;
+  height: 22px;
+  background-color: #F7F3EB;
+  border: 1.5px solid #9E8F7B;
+  border-radius: 4px;
+  box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.25);
+}
+
+.strap-ribbon {
+  flex-grow: 1;
+  width: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.strap-ribbon__upper,
+.strap-ribbon__lower {
+  width: 9px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    #D6CBB9 0px,
+    #D6CBB9 3px,
+    #C2B49E 3px,
+    #C2B49E 6px
+  );
+  border-left: 1px solid #9F917C;
+  border-right: 1px solid #9F917C;
+  transition: transform 0.35s ease;
+}
+
+/* Frayed / Snapped Belt in Broken State */
+.strap-ribbon__fray {
+  width: 18px;
+  height: 18px;
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(200, 90, 50, 0.5);
+  transition: all 0.3s ease;
+}
+
+.strap-ribbon__fray::after {
+  content: "✕";
+}
+
+.valencia-window.is-broken .strap-ribbon__lower {
+  transform: rotate(12deg) translateX(4px);
+  transform-origin: bottom center;
+}
+
+.valencia-window.is-repaired .strap-ribbon__fray {
+  width: 9px;
+  height: 12px;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    #D6CBB9 0px,
+    #D6CBB9 3px,
+    #C2B49E 3px,
+    #C2B49E 6px
+  );
+  box-shadow: none;
+}
+
+.valencia-window.is-repaired .strap-ribbon__fray::after {
+  content: "";
+}
+
+.strap-recogedor {
+  width: 32px;
+  height: 76px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #E8DFD1 100%);
+  border: 1.5px solid #9E8F7B;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 2px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.strap-recogedor__screw {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #8C7D6B;
+}
+
+.strap-recogedor__slot {
+  width: 12px;
+  height: 6px;
+  background-color: #3B352E;
+  border-radius: 2px;
+}
+
+.strap-recogedor__label {
+  font-size: 0.5rem;
+  font-weight: 800;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: var(--terracotta-dark);
+  letter-spacing: 0.04em;
+}
+
+.valencia-window.is-repaired .strap-recogedor__label {
+  color: var(--pine-green);
+}
+
+.window-sill {
+  margin-top: 10px;
+  background-color: #F7F2E8;
+  border: 1px solid #C5B69F;
+  border-radius: 8px;
+  padding: 7px 12px;
+  text-align: center;
+}
+
+.window-sill__hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 .section-eyebrow {
   display: inline-block;
   font-family: var(--font-serif);

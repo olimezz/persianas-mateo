@@ -85,6 +85,7 @@
       </a>
 
       <nav class="nav" aria-label="Navegación principal">
+        <a href="#simulador" class="nav__link">Antes y Después</a>
         <a href="#diagnostico" class="nav__link">Orientación por foto</a>
         <a href="#averias" class="nav__link">Qué arreglamos</a>
         <a href="#ventajas" class="nav__link">Por qué Mateo</a>
@@ -268,6 +269,188 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- SECTION 1.5: INTERACTIVE REALISTIC SHUTTER SIMULATOR (ANTES / DESPUÉS) -->
+    <section class="section section--simulator" id="simulador">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="section-eyebrow">Demostración interactiva en tiempo real</span>
+          <h2 class="section-title">Mira la diferencia entre una persiana bloqueada y una recién ajustada por Mateo</h2>
+          <p class="section-subtitle">
+            Prueba a subir la persiana cuando está <strong>rota o cruzada</strong> (forzarla dobla más lamas) y cámbiala al estado <strong>reparada</strong> para abrirla y cerrarla suavemente dejando entrar el sol de Valencia.
+          </p>
+        </div>
+
+        <div class="sim-showcase">
+          <!-- Left / Top: Controls & Status Panel -->
+          <div class="sim-controls-card">
+            <div class="sim-mode-tabs" role="tablist" aria-label="Estado de la persiana">
+              <button type="button" class="sim-tab is-active" id="tab-broken" data-state="broken" role="tab" aria-selected="true">
+                <span class="sim-tab__indicator sim-tab__indicator--broken"></span>
+                <span class="sim-tab__content">
+                  <strong>1. Antes · Averiada</strong>
+                  <span>Atascada, torcida y cinta rota</span>
+                </span>
+              </button>
+
+              <button type="button" class="sim-tab" id="tab-repaired" data-state="repaired" role="tab" aria-selected="false">
+                <span class="sim-tab__indicator sim-tab__indicator--repaired"></span>
+                <span class="sim-tab__content">
+                  <strong>2. Después · Reparada</strong>
+                  <span>Sube y baja suave sin esfuerzo</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Dynamic Status Narrative -->
+            <div class="sim-status-box" id="sim-status-box" data-mode="broken">
+              <div class="sim-status-box__head">
+                <span class="sim-status-badge" id="sim-status-badge">AVERÍA DETECTADA · SALÓN A OSCURAS</span>
+              </div>
+              <h3 class="sim-status-box__title" id="sim-status-title">
+                La persiana se ha descolgado de un lado y la cinta se ha partido
+              </h3>
+              <p class="sim-status-box__desc" id="sim-status-desc">
+                Un tirante del eje superior ha cedido y las lamas se han cruzado en la guía. Si tiras fuerte, el paño se traba y el salón se queda sin luz.
+              </p>
+
+              <!-- Action Buttons inside Simulator -->
+              <div class="sim-actions">
+                <button type="button" class="btn btn--try-broken" id="btn-try-broken">
+                  <span>Intentar tirar de la cinta (ver qué pasa)</span>
+                </button>
+                <button type="button" class="btn btn--fix-now" id="btn-fix-now">
+                  <span>🔧 Reparar persiana con Mateo y abrir ventana</span>
+                </button>
+              </div>
+
+              <!-- Dynamic Opening Controls (Visible & unlocked when repaired) -->
+              <div class="sim-open-controls" id="sim-open-controls">
+                <div class="sim-slider-header">
+                  <label for="shutter-slider" class="sim-slider-label">Control de apertura de la persiana:</label>
+                  <span class="sim-slider-value" id="shutter-pct-label">Abierta al 85% (Luz de Valencia)</span>
+                </div>
+                <input type="range" id="shutter-slider" class="sim-slider" min="0" max="100" value="15" aria-label="Porcentaje de cierre de la persiana" />
+                <div class="sim-presets">
+                  <button type="button" class="sim-preset-btn" data-level="8">☀️ Subir del todo</button>
+                  <button type="button" class="sim-preset-btn" data-level="48">🌤️ Media luz / Siesta</button>
+                  <button type="button" class="sim-preset-btn" data-level="82">🌬️ Modo ventilación</button>
+                  <button type="button" class="sim-preset-btn" data-level="100">🌙 Cerrar completa</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-cta-footer">
+              <p>¿Tu persiana está ahora mismo como en el "Antes"?</p>
+              <a href="https://wa.me/34602038041?text=Hola%20Mateo%2C%20acabo%20de%20ver%20tu%20web.%20Tengo%20una%20persiana%20atascada%2Froto%20el%20mecanismo%20en%20Valencia%20y%20te%20mando%20foto%3A"
+                 target="_blank" rel="noopener"
+                 class="btn btn--primary btn--full">
+                <span>Mándame foto por WhatsApp · 602 03 80 41</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right / Bottom: Realistic Valencian Window + Dynamic Roller Shutter -->
+          <div class="sim-window-stage">
+            <div class="valencia-window is-broken" id="valencia-window">
+
+              <!-- Top Register Box (Cajón de persiana) -->
+              <div class="window-cajon">
+                <div class="window-cajon__plate">
+                  <span class="window-cajon__screw"></span>
+                  <span class="window-cajon__title" id="cajon-label">ESTADO: BLOQUEADA EN GUÍA DERECHA</span>
+                  <span class="window-cajon__screw"></span>
+                </div>
+              </div>
+
+              <!-- Main Window Opening with Realistic Photograph of Valencia -->
+              <div class="window-frame">
+                <!-- Background Photo: Sunny Ruzafa / Valencia Balcony View -->
+                <div class="window-outside">
+                  <img src="assets/img/valencia-window-view.jpg" alt="Vista real desde una ventana en Valencia Capital con balcones soleados" class="window-outside__img" />
+                  <!-- Dynamic Sunlight Glow overlay inside room -->
+                  <div class="window-sunlight" id="window-sunlight"></div>
+                </div>
+
+                <!-- Left & Right Aluminum Guides -->
+                <div class="window-guide window-guide--left"></div>
+                <div class="window-guide window-guide--right"></div>
+
+                <!-- THE DYNAMIC ROLLER SHUTTER (PERSIANA DE LAMAS REALISTAS) -->
+                <div class="shutter-curtain" id="shutter-curtain" style="--shutter-close: 78%;">
+                  <div class="shutter-slats" id="shutter-slats">
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat shutter-slat--crooked-1"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat shutter-slat--crooked-2"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat shutter-slat--gap"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat"><span class="slat-holes"></span></div>
+                    <div class="shutter-slat shutter-slat--terminal">
+                      <span class="terminal-stopper terminal-stopper--left"></span>
+                      <span class="terminal-stopper terminal-stopper--right"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Fault Callout Badges (Visible in Broken Mode) -->
+                <div class="fault-callouts" id="fault-callouts">
+                  <div class="fault-pin fault-pin--top">
+                    <span class="fault-pin__dot">!</span>
+                    <span class="fault-pin__text">Tirante suelto en el eje</span>
+                  </div>
+                  <div class="fault-pin fault-pin--mid">
+                    <span class="fault-pin__dot">!</span>
+                    <span class="fault-pin__text">Lamas cruzadas fuera de guía</span>
+                  </div>
+                </div>
+
+                <!-- Floating Success Badge (Visible in Repaired Mode) -->
+                <div class="repaired-callout" id="repaired-callout">
+                  <span class="repaired-callout__icon">✓</span>
+                  <span>Lamas alineadas, cinta nueva y deslizamiento suave</span>
+                </div>
+
+                <!-- Dark Room Shadow when shutter is jammed closed -->
+                <div class="room-darkness" id="room-darkness"></div>
+              </div>
+
+              <!-- Side Wall with Belt Strap & Recogedor (Cinta y cajetín) -->
+              <div class="window-wall-strap">
+                <div class="strap-top-guide"></div>
+                <div class="strap-ribbon" id="strap-ribbon" title="Toca la cinta para accionar la persiana">
+                  <div class="strap-ribbon__upper"></div>
+                  <div class="strap-ribbon__fray" id="strap-fray" aria-label="Cinta deshilachada y partida"></div>
+                  <div class="strap-ribbon__lower"></div>
+                </div>
+                <button type="button" class="strap-recogedor" id="strap-recogedor" aria-label="Pulsador o recogedor de persiana">
+                  <span class="strap-recogedor__screw"></span>
+                  <span class="strap-recogedor__slot"></span>
+                  <span class="strap-recogedor__label" id="recogedor-label">CINTA ROTA</span>
+                  <span class="strap-recogedor__screw"></span>
+                </button>
+              </div>
+
+              <!-- Window Sill (Alféizar) -->
+              <div class="window-sill">
+                <span class="window-sill__hint" id="window-sill-hint">
+                  👆 Toca "Reparar persiana con Mateo" o tira de la cinta para probar
+                </span>
+              </div>
+
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
