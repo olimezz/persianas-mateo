@@ -1,6 +1,6 @@
 /**
  * Persianas Mateo · Reparaciones Valencia
- * 1. Interactive Realistic Shutter Simulator (Antes: Rota / Después: Reparada)
+ * 1. Mobile-First Interactive Realistic Shutter Simulator (Touch Drag + Thumb Dock)
  * 2. Quick Diagnostic & WhatsApp Message Builder (+34 602 03 80 41)
  */
 
@@ -8,20 +8,22 @@
   const PHONE_NUMBER = '34602038041';
 
   /* ==========================================================================
-     1. INTERACTIVE REALISTIC ROLLER SHUTTER SIMULATOR (ANTES / DESPUÉS)
+     1. INTERACTIVE REALISTIC ROLLER SHUTTER SIMULATOR (MOBILE-FIRST)
      ========================================================================== */
   const valenciaWindow = document.getElementById('valencia-window');
+  const touchWindowFrame = document.getElementById('touch-window-frame');
   const shutterCurtain = document.getElementById('shutter-curtain');
   const roomDarkness = document.getElementById('room-darkness');
   const tabBroken = document.getElementById('tab-broken');
   const tabRepaired = document.getElementById('tab-repaired');
+  const thumbDock = document.getElementById('window-thumb-dock');
   const statusBox = document.getElementById('sim-status-box');
   const statusBadge = document.getElementById('sim-status-badge');
   const statusTitle = document.getElementById('sim-status-title');
   const statusDesc = document.getElementById('sim-status-desc');
   const cajonLabel = document.getElementById('cajon-label');
   const recogedorLabel = document.getElementById('recogedor-label');
-  const sillHint = document.getElementById('window-sill-hint');
+  const terminalDragPill = document.getElementById('terminal-drag-pill');
 
   const btnTryBroken = document.getElementById('btn-try-broken');
   const btnFixNow = document.getElementById('btn-fix-now');
@@ -34,7 +36,7 @@
   let simulatorMode = 'broken'; // 'broken' | 'repaired'
 
   function updateShutterPosition(closePercentage) {
-    const clamped = Math.max(0, Math.min(100, Number(closePercentage)));
+    const clamped = Math.max(6, Math.min(100, Number(closePercentage)));
     if (shutterCurtain) {
       shutterCurtain.style.setProperty('--shutter-close', `${clamped}%`);
     }
@@ -43,18 +45,18 @@
       roomDarkness.style.setProperty('--darkness-opacity', darkFactor.toFixed(2));
     }
     if (shutterSlider) {
-      shutterSlider.value = String(clamped);
+      shutterSlider.value = String(Math.round(clamped));
     }
     if (shutterPctLabel) {
-      const openPct = 100 - clamped;
-      if (openPct >= 85) {
+      const openPct = Math.round(100 - clamped);
+      if (openPct >= 82) {
         shutterPctLabel.textContent = `Abierta al ${openPct}% · Sol de Valencia`;
       } else if (openPct >= 40) {
         shutterPctLabel.textContent = `Abierta al ${openPct}% · Media luz`;
-      } else if (openPct > 5) {
-        shutterPctLabel.textContent = `Ranura de ventilación (${openPct}%)`;
+      } else if (openPct > 8) {
+        shutterPctLabel.textContent = `Ranura ventilación (${openPct}%)`;
       } else {
-        shutterPctLabel.textContent = `Cerrada completa (Aislamiento total)`;
+        shutterPctLabel.textContent = `Cerrada completa (Aislamiento)`;
       }
     }
   }
@@ -67,6 +69,7 @@
         valenciaWindow.classList.remove('is-repaired');
         valenciaWindow.classList.add('is-broken');
       }
+      if (thumbDock) thumbDock.setAttribute('data-mode', 'broken');
       if (tabBroken && tabRepaired) {
         tabBroken.classList.add('is-active');
         tabBroken.setAttribute('aria-selected', 'true');
@@ -74,25 +77,24 @@
         tabRepaired.setAttribute('aria-selected', 'false');
       }
       if (statusBox) statusBox.setAttribute('data-mode', 'broken');
-      if (statusBadge) statusBadge.textContent = 'AVERÍA DETECTADA · SALÓN A OSCURAS';
+      if (statusBadge) statusBadge.textContent = 'AVERÍA MUY COMÚN EN VALENCIA';
       if (statusTitle) {
-        statusTitle.textContent = 'La persiana se ha descolgado de un lado y la cinta se ha partido';
+        statusTitle.textContent = 'La persiana baja torcida de un lado y la cinta se acaba partiendo';
       }
       if (statusDesc) {
         statusDesc.textContent =
-          'Un tirante del eje superior ha cedido y las lamas se han cruzado en la guía. Si tiras fuerte, el paño se traba y el salón se queda sin luz.';
+          'Cuando cede un tirante dentro del cajón, las lamas se cruzan en las guías. Si fuerzas la cinta, se parten más piezas y te quedas con el salón a oscuras.';
       }
-      if (cajonLabel) cajonLabel.textContent = 'ESTADO: BLOQUEADA EN GUÍA DERECHA';
-      if (recogedorLabel) recogedorLabel.textContent = 'CINTA ROTA';
-      if (sillHint) {
-        sillHint.textContent = '👆 Toca "Reparar persiana con Mateo" para alinearla y subirla';
-      }
+      if (cajonLabel) cajonLabel.textContent = 'AVERÍA: BLOQUEADA EN GUÍA DERECHA';
+      if (recogedorLabel) recogedorLabel.textContent = 'ROTA';
+      if (terminalDragPill) terminalDragPill.textContent = '⚠️ Atascada en guía';
       updateShutterPosition(78);
     } else {
       if (valenciaWindow) {
         valenciaWindow.classList.remove('is-broken', 'is-jam-shaking');
         valenciaWindow.classList.add('is-repaired');
       }
+      if (thumbDock) thumbDock.setAttribute('data-mode', 'repaired');
       if (tabBroken && tabRepaired) {
         tabRepaired.classList.add('is-active');
         tabRepaired.setAttribute('aria-selected', 'true');
@@ -100,20 +102,17 @@
         tabBroken.setAttribute('aria-selected', 'false');
       }
       if (statusBox) statusBox.setAttribute('data-mode', 'repaired');
-      if (statusBadge) statusBadge.textContent = 'REPARACIÓN COMPLETADA · EN LA MISMA VISITA';
+      if (statusBadge) statusBadge.textContent = 'REPARACIÓN COMPLETADA · MISMA VISITA';
       if (statusTitle) {
         statusTitle.textContent = '¡Listo! Lamas alineadas, tirantes nuevos y cinta sustituida';
       }
       if (statusDesc) {
         statusDesc.textContent =
-          'Ahora la persiana sube y baja suave con un dedo. Usa el control deslizante o los botones de abajo para abrirla y cerrarla a tu gusto:';
+          'Ahora la persiana sube y baja suave con un dedo. Desliza directamente sobre la ventana o usa los botones justo debajo:';
       }
-      if (cajonLabel) cajonLabel.textContent = 'ESTADO: MECANISMO AJUSTADO Y SUAVE';
-      if (recogedorLabel) recogedorLabel.textContent = 'CINTA NUEVA';
-      if (sillHint) {
-        sillHint.textContent = '✨ Mueve el control o toca la cinta para subir y bajar la persiana';
-      }
-      // Smoothly open the shutter to reveal the sunny Valencian street
+      if (cajonLabel) cajonLabel.textContent = 'LISTA: MECANISMO AJUSTADO Y SUAVE';
+      if (recogedorLabel) recogedorLabel.textContent = 'NUEVA';
+      if (terminalDragPill) terminalDragPill.textContent = '⇅ Desliza con el dedo';
       updateShutterPosition(14);
     }
   }
@@ -124,12 +123,11 @@
     void valenciaWindow.offsetWidth; // Force reflow
     valenciaWindow.classList.add('is-jam-shaking');
 
-    if (statusTitle) {
-      statusTitle.textContent = '¡Cuidado! Al tirar con la persiana cruzada se traba más en la guía';
+    if (cajonLabel) {
+      cajonLabel.textContent = '¡TRABADA! NO FORZAR PARA NO DOBLAR LAMAS';
     }
-    if (statusDesc) {
-      statusDesc.textContent =
-        'No la fuerces para no doblar más lamas. Pulsa "Reparar persiana con Mateo" para ver cómo queda una vez cambiada la cinta y recolocado el eje.';
+    if (terminalDragPill) {
+      terminalDragPill.textContent = '🔒 Bloqueada · Toca Reparar abajo';
     }
   }
 
@@ -165,13 +163,54 @@
     });
   });
 
+  // Direct Touch / Pointer Dragging on the Window Frame for Smartphone Fingers
+  if (touchWindowFrame && shutterCurtain) {
+    let isPointerDown = false;
+
+    function calculatePercentFromPointer(clientY) {
+      const rect = touchWindowFrame.getBoundingClientRect();
+      const relY = clientY - rect.top;
+      const pct = (relY / rect.height) * 100;
+      return Math.max(8, Math.min(100, pct));
+    }
+
+    touchWindowFrame.addEventListener('pointerdown', (e) => {
+      if (simulatorMode === 'broken') {
+        triggerBrokenJamShake();
+        return;
+      }
+      isPointerDown = true;
+      shutterCurtain.classList.add('is-dragging');
+      if (touchWindowFrame.setPointerCapture) {
+        try {
+          touchWindowFrame.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+      updateShutterPosition(calculatePercentFromPointer(e.clientY));
+    });
+
+    touchWindowFrame.addEventListener('pointermove', (e) => {
+      if (!isPointerDown || simulatorMode !== 'repaired') return;
+      updateShutterPosition(calculatePercentFromPointer(e.clientY));
+    });
+
+    const endDrag = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      shutterCurtain.classList.remove('is-dragging');
+    };
+
+    touchWindowFrame.addEventListener('pointerup', endDrag);
+    touchWindowFrame.addEventListener('pointercancel', endDrag);
+  }
+
   // Clicking the belt strap or recogedor interacts with the shutter
   function handleStrapClick() {
     if (simulatorMode === 'broken') {
       triggerBrokenJamShake();
     } else {
       const currentVal = shutterSlider ? Number(shutterSlider.value) : 14;
-      const nextVal = currentVal > 50 ? 12 : 95;
+      const nextVal = currentVal > 50 ? 10 : 96;
       updateShutterPosition(nextVal);
     }
   }
